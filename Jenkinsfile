@@ -3,6 +3,7 @@ pipeline {
     agent any
 
     environment {
+        PATH = "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
         IMAGE_NAME = 'day20-jenkins-app'
         DOCKERHUB_USER = 'sneha10v'
     }
@@ -30,6 +31,14 @@ pipeline {
                 sh 'grep -q "Hello from Jenkins CI Pipeline!" index.html'
                 sh 'grep -q "FROM nginx:alpine" Dockerfile'
                 echo 'All tests passed'
+            }
+        }
+
+        stage('Check Docker') {
+            steps {
+                sh 'which docker'
+                sh 'docker --version'
+                sh 'docker ps'
             }
         }
 
